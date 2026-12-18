@@ -1,6 +1,6 @@
 Package: com.koou21.padfulldate
 Name: PadFullDate
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm
 Description: Modern iPad status bar with full localized weekday and month date for iOS 7-12.
 Maintainer: lukas <umserhumanoqualquer01@gmail.com>

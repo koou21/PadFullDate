@@ -5,7 +5,99 @@
 #import "PFDPreferences.h"
 #import "PFDDateFormatter.h"
 
-#pragma mark - Runtime Helpers
+#pragma mark - ARC-Safe Runtime Ivar Helpers
+
+static id PFDGetObjectIvar(id obj, const char *ivarName) {
+    if (!obj || !ivarName) {
+        return nil;
+    }
+    Ivar ivar = class_getInstanceVariable(object_getClass(obj), ivarName);
+    if (!ivar) {
+        return nil;
+    }
+    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
+    return (__bridge id)(*slot);
+}
+
+static void PFDSetObjectIvar(id obj, const char *ivarName, id value) {
+    if (!obj || !ivarName) {
+        return;
+    }
+    Ivar ivar = class_getInstanceVariable(object_getClass(obj), ivarName);
+    if (!ivar) {
+        return;
+    }
+    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
+    CFTypeRef oldRef = *slot;
+    CFTypeRef newRef = value ? CFBridgingRetain(value) : NULL;
+    *slot = newRef;
+    if (oldRef != NULL) {
+        CFRelease(oldRef);
+    }
+}
+
+#pragma mark - Proxy NSDateFormatter for SpringBoard (iOS 12)
+
+@interface PFDProxyDateFormatter : NSDateFormatter
+@property (nonatomic, strong) NSDateFormatter *fallbackFormatter;
+@end
+
+@implementation PFDProxyDateFormatter
+
+- (NSString *)stringFromDate:(NSDate *)date {
+    PFDPreferences *prefs = [PFDPreferences sharedPreferences];
+    if ([prefs isActiveForCurrentDevice]) {
+        NSString *full = [[PFDDateFormatter sharedFormatter] formattedDateForDate:date preferences:prefs];
+        if (full.length > 0) {
+            static dispatch_once_t logOnce;
+            dispatch_once(&logOnce, ^{
+                NSLog(@"[PadFullDate] SBStatusBarStateAggregator formatted date -> %@", full);
+            });
+            return full;
+        }
+    }
+    if (self.fallbackFormatter) {
+        return [self.fallbackFormatter stringFromDate:date];
+    }
+    return [super stringFromDate:date];
+}
+
+- (NSString *)stringForObjectValue:(id)obj {
+    if ([obj isKindOfClass:[NSDate class]]) {
+        return [self stringFromDate:(NSDate *)obj];
+    }
+    if (self.fallbackFormatter) {
+        return [self.fallbackFormatter stringForObjectValue:obj];
+    }
+    return [super stringForObjectValue:obj];
+}
+
+@end
+
+static void PFDInstallProxyDateFormatterOnAggregator(id aggregator) {
+    if (!aggregator) {
+        return;
+    }
+    id current = PFDGetObjectIvar(aggregator, "_dateItemDateFormatter");
+    if (!current || [current isKindOfClass:[PFDProxyDateFormatter class]]) {
+        return;
+    }
+    if (![current isKindOfClass:[NSDateFormatter class]]) {
+        return;
+    }
+
+    NSDateFormatter *orig = (NSDateFormatter *)current;
+    PFDProxyDateFormatter *proxy = [[PFDProxyDateFormatter alloc] init];
+    proxy.locale = orig.locale;
+    proxy.calendar = orig.calendar;
+    proxy.timeZone = orig.timeZone;
+    proxy.dateFormat = orig.dateFormat;
+    proxy.fallbackFormatter = orig;
+
+    PFDSetObjectIvar(aggregator, "_dateItemDateFormatter", proxy);
+}
+
+#pragma mark - Runtime Registry & Refresh
 
 static NSHashTable *gTrackedStatusBars = nil;
 static BOOL gIsModerniOS12OrLater = NO;
@@ -31,9 +123,44 @@ static void PFDRegisterStatusBar(id statusBar) {
     [gTrackedStatusBars addObject:statusBar];
 }
 
+static void PFDApplyFullDateToModernData(_UIStatusBarData *data) {
+    PFDPreferences *prefs = [PFDPreferences sharedPreferences];
+    if (![prefs isActiveForCurrentDevice] || !data) {
+        return;
+    }
+
+    _UIStatusBarDataStringEntry *dateEntry = data.dateEntry;
+    if (dateEntry && dateEntry.isEnabled) {
+        NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedDateForDate:[NSDate date] preferences:prefs];
+        if (fullDate.length > 0 && ![dateEntry.stringValue isEqualToString:fullDate]) {
+            Class entryCls = %c(_UIStatusBarDataStringEntry);
+            if ([entryCls respondsToSelector:@selector(entryWithStringValue:)]) {
+                data.dateEntry = [entryCls entryWithStringValue:fullDate];
+            } else {
+                dateEntry.stringValue = fullDate;
+            }
+        }
+    }
+}
+
 static void PFDRefreshAllStatusBars(void) {
     void (^refreshBlock)(void) = ^{
         [[PFDDateFormatter sharedFormatter] invalidateCache];
+
+        Class aggClass = NSClassFromString(@"SBStatusBarStateAggregator");
+        if (aggClass && [aggClass respondsToSelector:@selector(sharedInstance)]) {
+            id agg = [aggClass sharedInstance];
+            if (agg) {
+                if (gIsModerniOS12OrLater) {
+                    PFDInstallProxyDateFormatterOnAggregator(agg);
+                    // Clear cached date string so _updateTimeItems always republishes to UIStatusBarServer
+                    PFDSetObjectIvar(agg, "_dateItemTimeString", nil);
+                }
+                if ([agg respondsToSelector:@selector(_updateTimeItems)]) {
+                    [agg _updateTimeItems];
+                }
+            }
+        }
 
         if (gTrackedStatusBars) {
             NSArray *bars = [gTrackedStatusBars allObjects];
@@ -44,14 +171,6 @@ static void PFDRefreshAllStatusBars(void) {
                 if (!gIsModerniOS12OrLater && [bar respondsToSelector:@selector(forceUpdate:)]) {
                     [bar forceUpdate:NO];
                 }
-            }
-        }
-
-        Class aggClass = NSClassFromString(@"SBStatusBarStateAggregator");
-        if (aggClass && [aggClass respondsToSelector:@selector(sharedInstance)]) {
-            id agg = [aggClass sharedInstance];
-            if (agg && [agg respondsToSelector:@selector(_updateTimeItems)]) {
-                [agg _updateTimeItems];
             }
         }
     };
@@ -65,35 +184,20 @@ static void PFDRefreshAllStatusBars(void) {
 
 #pragma mark - Legacy UIStatusBar Helpers (iOS 7 - 11)
 
-static Ivar PFDTimeStringIvarForObject(id obj) {
-    Class cls = object_getClass(obj);
-    Ivar ivar = class_getInstanceVariable(cls, "_timeString");
-    if (!ivar) {
-        ivar = class_getInstanceVariable(cls, "_dateTimeString");
-    }
-    return ivar;
-}
-
 static NSString *PFDGetTimeItemString(id obj) {
-    Ivar ivar = PFDTimeStringIvarForObject(obj);
-    if (!ivar) {
-        return nil;
+    id val = PFDGetObjectIvar(obj, "_timeString");
+    if (!val) {
+        val = PFDGetObjectIvar(obj, "_dateTimeString");
     }
-    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
-    return (__bridge NSString *)(*slot);
+    return [val isKindOfClass:[NSString class]] ? (NSString *)val : nil;
 }
 
 static void PFDSetTimeItemString(id obj, NSString *value) {
-    Ivar ivar = PFDTimeStringIvarForObject(obj);
-    if (!ivar) {
-        return;
-    }
-    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
-    CFTypeRef oldRef = *slot;
-    CFTypeRef newRef = value ? CFBridgingRetain([value copy]) : NULL;
-    *slot = newRef;
-    if (oldRef != NULL) {
-        CFRelease(oldRef);
+    NSString *copied = [value copy];
+    if (class_getInstanceVariable(object_getClass(obj), "_timeString") != NULL) {
+        PFDSetObjectIvar(obj, "_timeString", copied);
+    } else if (class_getInstanceVariable(object_getClass(obj), "_dateTimeString") != NULL) {
+        PFDSetObjectIvar(obj, "_dateTimeString", copied);
     }
 }
 
@@ -177,6 +281,26 @@ static NSComparisonResult PFDCompareInts(int a, int b) {
     return NSOrderedSame;
 }
 
+#pragma mark - iOS 12 SpringBoard Producer Hooks (SBStatusBarStateAggregator)
+
+%group SpringBoardModern
+
+%hook SBStatusBarStateAggregator
+
+- (void)_resetTimeItemFormatter {
+    %orig;
+    PFDInstallProxyDateFormatterOnAggregator(self);
+}
+
+- (void)_updateTimeItems {
+    PFDInstallProxyDateFormatterOnAggregator(self);
+    %orig;
+}
+
+%end
+
+%end
+
 #pragma mark - iOS 12 Modern Status Bar Hooks (_UIStatusBar)
 
 %group ModernStatusBar
@@ -190,31 +314,19 @@ static NSComparisonResult PFDCompareInts(int a, int b) {
     }
 }
 
+- (_UIStatusBarData *)_dataFromLegacyData:(const void *)rawData {
+    _UIStatusBarData *result = %orig;
+    PFDApplyFullDateToModernData(result);
+    return result;
+}
+
 %end
 
 %hook _UIStatusBarDataConverter
 
 + (_UIStatusBarData *)convertData:(const void *)rawData fromReferenceData:(_UIStatusBarData *)referenceData {
     _UIStatusBarData *result = %orig;
-    PFDPreferences *prefs = [PFDPreferences sharedPreferences];
-
-    if (![prefs isActiveForCurrentDevice] || !result) {
-        return result;
-    }
-
-    _UIStatusBarDataStringEntry *dateEntry = result.dateEntry;
-    if (dateEntry && dateEntry.isEnabled) {
-        NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedDateForDate:[NSDate date] preferences:prefs];
-        if (fullDate.length > 0) {
-            Class entryCls = %c(_UIStatusBarDataStringEntry);
-            if ([entryCls respondsToSelector:@selector(entryWithStringValue:)]) {
-                result.dateEntry = [entryCls entryWithStringValue:fullDate];
-            } else {
-                dateEntry.stringValue = fullDate;
-            }
-        }
-    }
-
+    PFDApplyFullDateToModernData(result);
     return result;
 }
 
@@ -453,7 +565,6 @@ static NSComparisonResult PFDCompareInts(int a, int b) {
 
 %ctor {
     @autoreleasepool {
-        // Initialize preferences and formatter singletons
         [PFDPreferences sharedPreferences];
         [PFDDateFormatter sharedFormatter];
 
@@ -485,10 +596,23 @@ static NSComparisonResult PFDCompareInts(int a, int b) {
 
         gIsModerniOS12OrLater = PFDSystemVersionAtLeast12();
 
-        if (gIsModerniOS12OrLater && NSClassFromString(@"_UIStatusBarDataConverter") != Nil) {
-            %init(ModernStatusBar);
+        if (gIsModerniOS12OrLater) {
+            if (NSClassFromString(@"SBStatusBarStateAggregator") != Nil) {
+                %init(SpringBoardModern);
+            }
+            if (NSClassFromString(@"_UIStatusBarDataConverter") != Nil || NSClassFromString(@"UIStatusBar_Modern") != Nil) {
+                %init(ModernStatusBar);
+            }
+            NSLog(@"[PadFullDate] Initialized modern mode (iOS %@, SB=%d, Modern=%d, active=%d)",
+                  [[UIDevice currentDevice] systemVersion],
+                  NSClassFromString(@"SBStatusBarStateAggregator") != Nil,
+                  NSClassFromString(@"UIStatusBar_Modern") != Nil,
+                  [[PFDPreferences sharedPreferences] isActiveForCurrentDevice]);
         } else if (NSClassFromString(@"UIStatusBarTimeItemView") != Nil) {
             %init(LegacyStatusBar);
+            NSLog(@"[PadFullDate] Initialized legacy mode (iOS %@, active=%d)",
+                  [[UIDevice currentDevice] systemVersion],
+                  [[PFDPreferences sharedPreferences] isActiveForCurrentDevice]);
         }
     }
 }

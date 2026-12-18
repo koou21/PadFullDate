@@ -5,10 +5,83 @@
 #import "PFDPreferences.h"
 #import "PFDDateFormatter.h"
 
+@interface PFDPreviewHeaderView : UIView
+@property (nonatomic, strong) UIView *barView;
+@property (nonatomic, strong) UILabel *dateLabel;
+@property (nonatomic, strong) UILabel *batteryLabel;
+@property (nonatomic, strong) UILabel *captionLabel;
+@end
+
+@implementation PFDPreviewHeaderView
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+        self.backgroundColor = [UIColor clearColor];
+        self.clipsToBounds = YES;
+
+        _barView = [[UIView alloc] initWithFrame:CGRectZero];
+        _barView.backgroundColor = [UIColor colorWithRed:0.11f green:0.11f blue:0.12f alpha:1.0f];
+        _barView.layer.cornerRadius = 12.0f;
+        _barView.layer.masksToBounds = YES;
+        [self addSubview:_barView];
+
+        _dateLabel = [[UILabel alloc] initWithFrame:CGRectZero];
+        _dateLabel.textColor = [UIColor whiteColor];
+        _dateLabel.font = [UIFont boldSystemFontOfSize:13.0f];
+        _dateLabel.adjustsFontSizeToFitWidth = YES;
+        _dateLabel.minimumScaleFactor = 0.65f;
+        _dateLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+        [_barView addSubview:_dateLabel];
+
+        _batteryLabel = [[UILabel alloc] initWithFrame:CGRectZero];
+        _batteryLabel.textAlignment = NSTextAlignmentRight;
+        _batteryLabel.textColor = [UIColor colorWithWhite:0.85f alpha:1.0f];
+        _batteryLabel.font = [UIFont boldSystemFontOfSize:12.0f];
+        _batteryLabel.text = @"100%";
+        [_barView addSubview:_batteryLabel];
+
+        _captionLabel = [[UILabel alloc] initWithFrame:CGRectZero];
+        _captionLabel.textColor = [UIColor colorWithRed:0.43f green:0.43f blue:0.45f alpha:1.0f];
+        _captionLabel.font = [UIFont systemFontOfSize:12.0f];
+        _captionLabel.textAlignment = NSTextAlignmentCenter;
+        _captionLabel.numberOfLines = 2;
+        [self addSubview:_captionLabel];
+    }
+    return self;
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+
+    CGFloat w = CGRectGetWidth(self.bounds);
+    if (w <= 0.0f) {
+        return;
+    }
+
+    CGFloat sideMargin = 16.0f;
+    if ([self respondsToSelector:@selector(layoutMargins)]) {
+        CGFloat lm = MAX(self.layoutMargins.left, self.layoutMargins.right);
+        if (lm > sideMargin && (w - 2.0f * lm) >= 240.0f) {
+            sideMargin = lm;
+        }
+    }
+
+    CGFloat barWidth = MAX(180.0f, w - 2.0f * sideMargin);
+    self.barView.frame = CGRectMake(sideMargin, 16.0f, barWidth, 46.0f);
+
+    CGFloat innerPad = 14.0f;
+    CGFloat batteryW = 44.0f;
+    CGFloat gap = 10.0f;
+    self.batteryLabel.frame = CGRectMake(barWidth - innerPad - batteryW, 0.0f, batteryW, 46.0f);
+    self.dateLabel.frame = CGRectMake(innerPad, 0.0f, MAX(60.0f, barWidth - 2.0f * innerPad - batteryW - gap), 46.0f);
+    self.captionLabel.frame = CGRectMake(sideMargin, 68.0f, barWidth, 28.0f);
+}
+
+@end
+
 @interface PFDPrefsRootListController ()
-@property (nonatomic, strong) UILabel *previewDateLabel;
-@property (nonatomic, strong) UILabel *previewCaptionLabel;
-@property (nonatomic, strong) UIView *headerContainer;
+@property (nonatomic, strong) PFDPreviewHeaderView *headerContainer;
 @end
 
 @implementation PFDPrefsRootListController
@@ -18,6 +91,16 @@
         _specifiers = [self loadSpecifiersFromPlistName:@"Root" target:self];
     }
     return _specifiers;
+}
+
+- (UITableView *)_activeTableView {
+    if ([self respondsToSelector:@selector(table)] && self.table) {
+        return self.table;
+    }
+    if ([self respondsToSelector:@selector(tableView)] && self.tableView) {
+        return self.tableView;
+    }
+    return nil;
 }
 
 - (NSString *)_localizedString:(NSString *)key fallback:(NSString *)fallback {
@@ -46,73 +129,50 @@
     [self _updatePreview];
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    UITableView *tv = [self _activeTableView];
+    if (tv && self.headerContainer) {
+        CGFloat tableW = CGRectGetWidth(tv.bounds);
+        if (tableW > 0.0f && fabs(CGRectGetWidth(self.headerContainer.frame) - tableW) > 0.5f) {
+            CGRect f = self.headerContainer.frame;
+            f.size.width = tableW;
+            self.headerContainer.frame = f;
+            tv.tableHeaderView = self.headerContainer;
+        }
+        [self.headerContainer setNeedsLayout];
+        [self.headerContainer layoutIfNeeded];
+    }
+}
+
 - (void)_setupPreviewHeader {
-    CGFloat width = CGRectGetWidth(self.view.bounds);
+    UITableView *tv = [self _activeTableView];
+    CGFloat width = tv ? CGRectGetWidth(tv.bounds) : CGRectGetWidth(self.view.bounds);
     if (width <= 0.0f) {
         width = 320.0f;
     }
 
-    UIView *container = [[UIView alloc] initWithFrame:CGRectMake(0.0f, 0.0f, width, 112.0f)];
+    PFDPreviewHeaderView *container = [[PFDPreviewHeaderView alloc] initWithFrame:CGRectMake(0.0f, 0.0f, width, 108.0f)];
     container.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    container.backgroundColor = [UIColor clearColor];
-
-    // Simulated modern iPad status bar pill
-    UIView *barView = [[UIView alloc] initWithFrame:CGRectMake(16.0f, 18.0f, width - 32.0f, 46.0f)];
-    barView.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    barView.backgroundColor = [UIColor colorWithRed:0.11f green:0.11f blue:0.12f alpha:1.0f];
-    barView.layer.cornerRadius = 12.0f;
-    barView.layer.masksToBounds = YES;
-
-    UILabel *dateLabel = [[UILabel alloc] initWithFrame:CGRectMake(14.0f, 0.0f, CGRectGetWidth(barView.bounds) - 76.0f, 46.0f)];
-    dateLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    dateLabel.textColor = [UIColor whiteColor];
-    dateLabel.font = [UIFont boldSystemFontOfSize:13.0f];
-    dateLabel.adjustsFontSizeToFitWidth = YES;
-    dateLabel.minimumScaleFactor = 0.7f;
-    dateLabel.lineBreakMode = NSLineBreakByTruncatingTail;
-    [barView addSubview:dateLabel];
-
-    UILabel *batteryLabel = [[UILabel alloc] initWithFrame:CGRectMake(CGRectGetWidth(barView.bounds) - 58.0f, 0.0f, 44.0f, 46.0f)];
-    batteryLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
-    batteryLabel.textAlignment = NSTextAlignmentRight;
-    batteryLabel.textColor = [UIColor colorWithWhite:0.85f alpha:1.0f];
-    batteryLabel.font = [UIFont boldSystemFontOfSize:12.0f];
-    batteryLabel.text = @"100%";
-    [barView addSubview:batteryLabel];
-
-    UILabel *captionLabel = [[UILabel alloc] initWithFrame:CGRectMake(20.0f, 70.0f, width - 40.0f, 28.0f)];
-    captionLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    captionLabel.textColor = [UIColor colorWithRed:0.43f green:0.43f blue:0.45f alpha:1.0f];
-    captionLabel.font = [UIFont systemFontOfSize:12.0f];
-    captionLabel.textAlignment = NSTextAlignmentCenter;
-    captionLabel.numberOfLines = 2;
-    captionLabel.text = [self _localizedString:@"PREVIEW_CAPTION" fallback:@"Live Status Bar Preview"];
-
-    [container addSubview:barView];
-    [container addSubview:captionLabel];
+    container.captionLabel.text = [self _localizedString:@"PREVIEW_CAPTION" fallback:@"Live Status Bar Preview"];
 
     self.headerContainer = container;
-    self.previewDateLabel = dateLabel;
-    self.previewCaptionLabel = captionLabel;
-
-    if ([self respondsToSelector:@selector(table)]) {
-        self.table.tableHeaderView = container;
-    } else if ([self respondsToSelector:@selector(tableView)]) {
-        self.tableView.tableHeaderView = container;
+    if (tv) {
+        tv.tableHeaderView = container;
     }
 }
 
 - (void)_updatePreview {
     PFDPreferences *prefs = [PFDPreferences sharedPreferences];
     if (!prefs.enabled) {
-        self.previewDateLabel.text = [self _localizedString:@"PREVIEW_DISABLED" fallback:@"PadFullDate Disabled"];
-        self.previewDateLabel.alpha = 0.55f;
+        self.headerContainer.dateLabel.text = [self _localizedString:@"PREVIEW_DISABLED" fallback:@"PadFullDate Disabled"];
+        self.headerContainer.dateLabel.alpha = 0.55f;
         return;
     }
 
-    self.previewDateLabel.alpha = 1.0f;
+    self.headerContainer.dateLabel.alpha = 1.0f;
     NSString *preview = [[PFDDateFormatter sharedFormatter] formattedPreviewTimeAndDateWithPreferences:prefs];
-    self.previewDateLabel.text = preview;
+    self.headerContainer.dateLabel.text = preview;
 }
 
 #pragma mark - Preferences Read / Write

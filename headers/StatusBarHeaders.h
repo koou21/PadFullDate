@@ -8,6 +8,7 @@
 
 @interface SBStatusBarStateAggregator : NSObject
 + (instancetype)sharedInstance;
+- (void)_resetTimeItemFormatter;
 - (void)_updateTimeItems;
 - (void)updateStatusBarItem:(int)item;
 @end
@@ -101,6 +102,7 @@
 
 @interface UIStatusBar_Modern : UIView
 @property (nonatomic, retain) _UIStatusBar *statusBar;
+- (_UIStatusBarData *)_dataFromLegacyData:(const void *)rawData;
 - (void)forceUpdate:(BOOL)animated;
 - (void)forceUpdateData:(BOOL)animated;
 @end
