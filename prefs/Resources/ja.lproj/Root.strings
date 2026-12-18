@@ -1,0 +1,44 @@
+"GENERAL" = "一般";
+"GENERAL_FOOTER" = "iPadステータスバーの省略日付を、各言語に対応した完全な曜日・月表示に置き換えます。";
+"ENABLE_TWEAK" = "PadFullDate を有効にする";
+
+"DATE_FORMAT" = "日付フォーマット";
+"DATE_FORMAT_FOOTER" = "言語ごとの語順・前置詞・格変化・CJKスペース・RTL方向を自動で適用します。";
+"SHOW_WEEKDAY" = "曜日を完全表示";
+"SHOW_YEAR" = "年を含める";
+"CLEAN_PUNCTUATION" = "句読点を整理（カンマ削除）";
+"CAPITALIZATION" = "大文字・小文字";
+"CAP_SENTENCE" = "先頭のみ大文字";
+"CAP_WEEKDAY_TITLE" = "曜日をタイトルケース";
+"CAP_TITLE" = "すべてタイトルケース";
+"CAP_NATIVE" = "システム標準";
+"LANGUAGE_OVERRIDE" = "日付の言語";
+"LOCALE_SYSTEM" = "システム言語（自動）";
+
+"LEGACY_LAYOUT" = "iOS 7–11 レイアウト";
+"LEGACY_LAYOUT_FOOTER" = "iOS 11以前でモダンiPadレイアウトを適用します（左に時刻＋完全日付、右にWi-Fi・電波・バッテリー）。";
+"MODERN_IPAD_LAYOUT" = "モダンiPadレイアウト";
+"HIDE_CARRIER_TEXT" = "「iPad」/ キャリア名を非表示";
+"TIME_DATE_SEPARATOR" = "時刻と日付の区切り";
+"SEP_DOUBLE_SPACE" = "ダブルスペース（デフォルト）";
+"SEP_SINGLE_SPACE" = "シングルスペース";
+"SEP_MIDDLE_DOT" = "中点 (·)";
+"SEP_EM_DASH" = "ダッシュ (—)";
+"SEP_PIPE" = "縦棒 (|)";
+
+"ADVANCED" = "詳細";
+"ADVANCED_FOOTER" = "iPhoneの狭いステータスバーを崩さないよう、デフォルトではiPadのみ有効です。";
+"ENABLE_NON_IPAD" = "iPad以外でも有効にする";
+
+"ACTIONS" = "操作";
+"ACTIONS_FOOTER" = "ほとんどの設定は即座に反映されます。iOS 7–11でレイアウトが反映されない場合はRespringしてください。";
+"RESPRING" = "適用してRespring";
+"RESPRING_SHORT" = "Respring";
+"RESET_DEFAULTS" = "デフォルトに戻す";
+
+"PREVIEW_CAPTION" = "ステータスバー ライブプレビュー";
+"PREVIEW_DISABLED" = "PadFullDate 無効";
+"RESET_CONFIRM_TITLE" = "設定をリセット";
+"RESET_CONFIRM_MSG" = "PadFullDateのすべての設定をデフォルトに戻しますか？";
+"CANCEL" = "キャンセル";
+"RESET_ACTION" = "リセット";

@@ -1,0 +1,44 @@
+"GENERAL" = "Général";
+"GENERAL_FOOTER" = "Remplace la date abrégée de la barre d'état de l'iPad par le jour et le mois complets dans la langue du système.";
+"ENABLE_TWEAK" = "Activer PadFullDate";
+
+"DATE_FORMAT" = "Format de Date";
+"DATE_FORMAT_FOOTER" = "Adapte automatiquement l'ordre, les prépositions, les déclinaisons et la direction RTL selon la langue.";
+"SHOW_WEEKDAY" = "Afficher le Jour Complet";
+"SHOW_YEAR" = "Inclure l'Année";
+"CLEAN_PUNCTUATION" = "Ponctuation Épurée (Sans Virgules)";
+"CAPITALIZATION" = "Majuscules";
+"CAP_SENTENCE" = "Majuscule Initiale (Vendredi 18 décembre)";
+"CAP_WEEKDAY_TITLE" = "Jour en Majuscules";
+"CAP_TITLE" = "Casse de Titre (Vendredi 18 Décembre)";
+"CAP_NATIVE" = "Natif du Système";
+"LANGUAGE_OVERRIDE" = "Langue de la Date";
+"LOCALE_SYSTEM" = "Langue du Système (Auto)";
+
+"LEGACY_LAYOUT" = "Disposition iOS 7–11";
+"LEGACY_LAYOUT_FOOTER" = "Applique la disposition moderne de l'iPad sur iOS 11 et antérieur : heure et date complète à gauche, Wi-Fi/signal et batterie à droite.";
+"MODERN_IPAD_LAYOUT" = "Disposition Moderne d'iPad";
+"HIDE_CARRIER_TEXT" = "Masquer « iPad » / Opérateur";
+"TIME_DATE_SEPARATOR" = "Séparateur Heure et Date";
+"SEP_DOUBLE_SPACE" = "Double Espace (Par défaut)";
+"SEP_SINGLE_SPACE" = "Espace Simple";
+"SEP_MIDDLE_DOT" = "Point Médian (·)";
+"SEP_EM_DASH" = "Tiret Cadratin (—)";
+"SEP_PIPE" = "Barre Verticale (|)";
+
+"ADVANCED" = "Avancé";
+"ADVANCED_FOOTER" = "PadFullDate est limité à l'iPad par défaut pour préserver la barre d'état des iPhone.";
+"ENABLE_NON_IPAD" = "Activer sur Appareils Non-iPad";
+
+"ACTIONS" = "Actions";
+"ACTIONS_FOOTER" = "La plupart des réglages s'appliquent immédiatement. Effectuez un Respring si nécessaire sur iOS 7–11.";
+"RESPRING" = "Appliquer et Respring";
+"RESPRING_SHORT" = "Respring";
+"RESET_DEFAULTS" = "Réinitialiser";
+
+"PREVIEW_CAPTION" = "Aperçu en Direct de la Barre d'État";
+"PREVIEW_DISABLED" = "PadFullDate Désactivé";
+"RESET_CONFIRM_TITLE" = "Réinitialiser les Réglages";
+"RESET_CONFIRM_MSG" = "Rétablir tous les réglages de PadFullDate par défaut ?";
+"CANCEL" = "Annuler";
+"RESET_ACTION" = "Réinitialiser";

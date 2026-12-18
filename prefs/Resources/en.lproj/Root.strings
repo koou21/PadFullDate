@@ -1,0 +1,44 @@
+"GENERAL" = "General";
+"GENERAL_FOOTER" = "Replaces the abbreviated iPad status bar date with the full localized weekday and month name.";
+"ENABLE_TWEAK" = "Enable PadFullDate";
+
+"DATE_FORMAT" = "Date Formatting";
+"DATE_FORMAT_FOOTER" = "Automatically adapts date order, prepositions, declensions, CJK spacing, and RTL direction to each language.";
+"SHOW_WEEKDAY" = "Show Full Weekday";
+"SHOW_YEAR" = "Include Year";
+"CLEAN_PUNCTUATION" = "Clean Punctuation (No Commas)";
+"CAPITALIZATION" = "Capitalization";
+"CAP_SENTENCE" = "Sentence Case (Sexta-feira 18 de dezembro)";
+"CAP_WEEKDAY_TITLE" = "Weekday Title Case (Sexta-Feira 18 de dezembro)";
+"CAP_TITLE" = "Title Case (Sexta-Feira 18 de Dezembro)";
+"CAP_NATIVE" = "System Native";
+"LANGUAGE_OVERRIDE" = "Date Language";
+"LOCALE_SYSTEM" = "System Language (Auto)";
+
+"LEGACY_LAYOUT" = "iOS 7–11 Layout";
+"LEGACY_LAYOUT_FOOTER" = "Applies modern iPad status bar layout on iOS 11 and earlier: time & full date on the left, Wi-Fi/signal & battery on the right.";
+"MODERN_IPAD_LAYOUT" = "Modern iPad Status Bar Layout";
+"HIDE_CARRIER_TEXT" = "Hide \"iPad\" / Carrier Text";
+"TIME_DATE_SEPARATOR" = "Time & Date Separator";
+"SEP_DOUBLE_SPACE" = "Double Space (Default)";
+"SEP_SINGLE_SPACE" = "Single Space";
+"SEP_MIDDLE_DOT" = "Middle Dot (·)";
+"SEP_EM_DASH" = "Em Dash (—)";
+"SEP_PIPE" = "Vertical Bar (|)";
+
+"ADVANCED" = "Advanced";
+"ADVANCED_FOOTER" = "PadFullDate is restricted to iPad devices by default to avoid overcrowding smaller iPhone status bars.";
+"ENABLE_NON_IPAD" = "Enable on Non-iPad Devices";
+
+"ACTIONS" = "Actions";
+"ACTIONS_FOOTER" = "Most changes apply immediately. Respring if layout changes on iOS 7–11 do not refresh inside open apps.";
+"RESPRING" = "Apply & Respring";
+"RESPRING_SHORT" = "Respring";
+"RESET_DEFAULTS" = "Reset to Defaults";
+
+"PREVIEW_CAPTION" = "Live Status Bar Preview";
+"PREVIEW_DISABLED" = "PadFullDate Disabled";
+"RESET_CONFIRM_TITLE" = "Reset Settings";
+"RESET_CONFIRM_MSG" = "Restore all PadFullDate settings to their defaults?";
+"CANCEL" = "Cancel";
+"RESET_ACTION" = "Reset";

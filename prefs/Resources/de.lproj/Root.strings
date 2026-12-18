@@ -1,0 +1,44 @@
+"GENERAL" = "Allgemein";
+"GENERAL_FOOTER" = "Ersetzt das abgekürzte Datum in der iPad-Statusleiste durch den vollständigen Wochentag und Monatsnamen.";
+"ENABLE_TWEAK" = "PadFullDate aktivieren";
+
+"DATE_FORMAT" = "Datumsformat";
+"DATE_FORMAT_FOOTER" = "Passt Reihenfolge, Ordinalpunkte, Deklinationen, CJK-Abstände und RTL-Richtung automatisch an jede Sprache an.";
+"SHOW_WEEKDAY" = "Vollständigen Wochentag anzeigen";
+"SHOW_YEAR" = "Jahr einschließen";
+"CLEAN_PUNCTUATION" = "Bereinigte Zeichensetzung (Ohne Kommas)";
+"CAPITALIZATION" = "Großschreibung";
+"CAP_SENTENCE" = "Satzanfang (Freitag 18. Dezember)";
+"CAP_WEEKDAY_TITLE" = "Wochentag-Titel";
+"CAP_TITLE" = "Titelschreibweise";
+"CAP_NATIVE" = "Systemstandard";
+"LANGUAGE_OVERRIDE" = "Datumssprache";
+"LOCALE_SYSTEM" = "Systemsprache (Automatisch)";
+
+"LEGACY_LAYOUT" = "iOS 7–11 Layout";
+"LEGACY_LAYOUT_FOOTER" = "Aktiviert das moderne iPad-Statusleisten-Layout auf iOS 11 und älter: Uhrzeit & Datum links, WLAN/Signal & Batterie rechts.";
+"MODERN_IPAD_LAYOUT" = "Modernes iPad-Layout";
+"HIDE_CARRIER_TEXT" = "„iPad“ / Netzbetreiber ausblenden";
+"TIME_DATE_SEPARATOR" = "Trennzeichen Zeit & Datum";
+"SEP_DOUBLE_SPACE" = "Doppeltes Leerzeichen (Standard)";
+"SEP_SINGLE_SPACE" = "Einfaches Leerzeichen";
+"SEP_MIDDLE_DOT" = "Mittelpunkt (·)";
+"SEP_EM_DASH" = "Geviertstrich (—)";
+"SEP_PIPE" = "Senkrechter Strich (|)";
+
+"ADVANCED" = "Erweitert";
+"ADVANCED_FOOTER" = "Standardmäßig nur auf iPads aktiv, um schmalere iPhone-Statusleisten nicht zu überladen.";
+"ENABLE_NON_IPAD" = "Auf Nicht-iPad-Geräten aktivieren";
+
+"ACTIONS" = "Aktionen";
+"ACTIONS_FOOTER" = "Die meisten Änderungen werden sofort übernommen. Bei Bedarf Respring ausführen.";
+"RESPRING" = "Anwenden & Respring";
+"RESPRING_SHORT" = "Respring";
+"RESET_DEFAULTS" = "Zurücksetzen";
+
+"PREVIEW_CAPTION" = "Live-Vorschau der Statusleiste";
+"PREVIEW_DISABLED" = "PadFullDate deaktiviert";
+"RESET_CONFIRM_TITLE" = "Einstellungen zurücksetzen";
+"RESET_CONFIRM_MSG" = "Alle PadFullDate-Einstellungen auf Standardwerte zurücksetzen?";
+"CANCEL" = "Abbrechen";
+"RESET_ACTION" = "Zurücksetzen";

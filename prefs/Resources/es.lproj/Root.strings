@@ -1,0 +1,44 @@
+"GENERAL" = "General";
+"GENERAL_FOOTER" = "Reemplaza la fecha abreviada en la barra de estado del iPad por el día de la semana y el mes completos según tu idioma.";
+"ENABLE_TWEAK" = "Activar PadFullDate";
+
+"DATE_FORMAT" = "Formato de Fecha";
+"DATE_FORMAT_FOOTER" = "Adapta automáticamente el orden, preposiciones, declinaciones y dirección RTL a cada idioma.";
+"SHOW_WEEKDAY" = "Mostrar Día de la Semana Completo";
+"SHOW_YEAR" = "Incluir Año";
+"CLEAN_PUNCTUATION" = "Puntuación Limpia (Sin Comas)";
+"CAPITALIZATION" = "Mayúsculas";
+"CAP_SENTENCE" = "Tipo Oración (Viernes 18 de diciembre)";
+"CAP_WEEKDAY_TITLE" = "Día en Título";
+"CAP_TITLE" = "Tipo Título (Viernes 18 de Diciembre)";
+"CAP_NATIVE" = "Nativo del Sistema";
+"LANGUAGE_OVERRIDE" = "Idioma de la Fecha";
+"LOCALE_SYSTEM" = "Idioma del Sistema (Automático)";
+
+"LEGACY_LAYOUT" = "Diseño iOS 7–11";
+"LEGACY_LAYOUT_FOOTER" = "Aplica el diseño moderno de iPad en iOS 11 o inferior: hora y fecha completa a la izquierda, Wi-Fi/señal y batería a la derecha.";
+"MODERN_IPAD_LAYOUT" = "Diseño Moderno de iPad";
+"HIDE_CARRIER_TEXT" = "Ocultar \"iPad\" / Operador";
+"TIME_DATE_SEPARATOR" = "Separador de Hora y Fecha";
+"SEP_DOUBLE_SPACE" = "Doble Espacio (Predeterminado)";
+"SEP_SINGLE_SPACE" = "Espacio Simple";
+"SEP_MIDDLE_DOT" = "Punto Medio (·)";
+"SEP_EM_DASH" = "Raya (—)";
+"SEP_PIPE" = "Barra Vertical (|)";
+
+"ADVANCED" = "Avanzado";
+"ADVANCED_FOOTER" = "PadFullDate está limitado a iPad por defecto para evitar recortes en pantallas de iPhone.";
+"ENABLE_NON_IPAD" = "Activar en Dispositivos No-iPad";
+
+"ACTIONS" = "Acciones";
+"ACTIONS_FOOTER" = "La mayoría de los cambios se aplican al instante. Haz Respring si el diseño en iOS 7–11 no se actualiza en las apps abiertas.";
+"RESPRING" = "Aplicar y Hacer Respring";
+"RESPRING_SHORT" = "Respring";
+"RESET_DEFAULTS" = "Restablecer Valores";
+
+"PREVIEW_CAPTION" = "Vista Previa en Vivo de la Barra de Estado";
+"PREVIEW_DISABLED" = "PadFullDate Desactivado";
+"RESET_CONFIRM_TITLE" = "Restablecer Ajustes";
+"RESET_CONFIRM_MSG" = "¿Restablecer todos los ajustes de PadFullDate a los valores predeterminados?";
+"CANCEL" = "Cancelar";
+"RESET_ACTION" = "Restablecer";
