@@ -1,0 +1,13 @@
+Package: com.koou21.padfulldate
+Name: PadFullDate
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Modern iPad status bar with full localized weekday and month date for iOS 7-12.
+Maintainer: lukas <umserhumanoqualquer01@gmail.com>
+Author: lukas
+Section: Tweaks
+Homepage: https://github.com/koou21/PadFullDate
+Icon: https://koou21.github.io/PadFullDate/CydiaIcon.png
+Depiction: https://koou21.github.io/PadFullDate/depictions/com.koou21.padfulldate/info.html
+SileoDepiction: https://koou21.github.io/PadFullDate/depictions/com.koou21.padfulldate/sileo.json
+Depends: mobilesubstrate, preferenceloader, firmware (>= 7.0), firmware (<< 13.0)
