@@ -79,8 +79,8 @@ static NSString *PFDGetTimeItemString(id obj) {
     if (!ivar) {
         return nil;
     }
-    NSString * __strong *slot = (NSString * __strong *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
-    return *slot;
+    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
+    return (__bridge NSString *)(*slot);
 }
 
 static void PFDSetTimeItemString(id obj, NSString *value) {
@@ -88,8 +88,13 @@ static void PFDSetTimeItemString(id obj, NSString *value) {
     if (!ivar) {
         return;
     }
-    NSString * __strong *slot = (NSString * __strong *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
-    *slot = [value copy];
+    CFTypeRef *slot = (CFTypeRef *)((uint8_t *)(__bridge void *)obj + ivar_getOffset(ivar));
+    CFTypeRef oldRef = *slot;
+    CFTypeRef newRef = value ? CFBridgingRetain([value copy]) : NULL;
+    *slot = newRef;
+    if (oldRef != NULL) {
+        CFRelease(oldRef);
+    }
 }
 
 static BOOL PFDShouldUseModernLegacyLayout(void) {
@@ -98,14 +103,15 @@ static BOOL PFDShouldUseModernLegacyLayout(void) {
 }
 
 static Class PFDViewClassForItemType(int type, UIUserInterfaceIdiom idiom) {
-    static __thread BOOL inLookup = NO;
-    if (inLookup) {
+    NSMutableDictionary *tls = [NSThread currentThread].threadDictionary;
+    static NSString * const kLookupKey = @"PFDInItemTypeLookup";
+    if ([tls[kLookupKey] boolValue]) {
         return Nil;
     }
-    inLookup = YES;
+    tls[kLookupKey] = @YES;
     UIStatusBarItem *item = [%c(UIStatusBarItem) itemWithType:type idiom:idiom];
     Class cls = item ? [item viewClass] : Nil;
-    inLookup = NO;
+    [tls removeObjectForKey:kLookupKey];
     return cls;
 }
 
