@@ -1,0 +1,78 @@
+{
+  "minVersion": "0.1",
+  "tintColor": "#0A84FF",
+  "headerImage": "https://koou21.github.io/PadFullDate/CydiaIcon.png",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Modern iPad Full Date Status Bar",
+          "useBoldText": true,
+          "useBottomMargin": false
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Replaces the abbreviated iPad status bar date (e.g. `Sex 18 de dez` / `Fri Dec 18`) with the **full localized weekday and month name** (e.g. `Sexta-feira 18 de dezembro` / `Friday December 18`), automatically adapting to every iOS language.\n\n- **iOS 12:** Seamlessly expands the native `_UIStatusBar` date across SpringBoard and apps.\n- **iOS 7–11:** Brings the modern iPad layout (Time + Full Date on the left, Wi-Fi/Signal + Battery on the right, hiding `iPad` carrier text), or keep the classic centered layout.\n- **Settings Panel:** Configure punctuation, 4 capitalization modes, optional year, locale override, and live preview in **Settings → PadFullDate**."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Compatibility",
+          "text": "iOS 7.0 – 12.5.7 (iPad)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "armv7 + arm64"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Developer",
+          "text": "lukas (koou21)"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Source Code on GitHub",
+          "action": "https://github.com/koou21/PadFullDate"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.0.1",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Added native APT repository metadata (`Depiction`, `SileoDepiction`, `Icon`, and `Homepage`) for Sileo, Zebra, and Cydia."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.0.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Initial universal release (`armv7` + `arm64`) for iOS 7.0 – 12.5.7.\n- Multi-language ICU/CLDR full-date formatter with punctuation cleanup, 4 capitalization styles, CJK spacing, and RTL support.\n- Modern iPad layout backport for iOS 7–11 and native `_UIStatusBar` support for iOS 12.\n- Settings preference bundle with live preview and 6 localized languages."
+        }
+      ]
+    }
+  ]
+}

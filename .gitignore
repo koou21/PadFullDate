@@ -1,5 +1,6 @@
 .theos/
 packages/
+repo_site/
 *.deb
 .DS_Store
 *.swp

@@ -62,10 +62,24 @@ For example, in Portuguese:
 
 ## Installation
 
+### Option 1 — APT Repository (Sileo / Zebra / Cydia) *(Recommended)*
+
+Add the official repository to **Sileo**, **Zebra**, or **Cydia**:
+
+```text
+https://koou21.github.io/PadFullDate/
+```
+
+Or open the repository page on your iPad for one-tap add links: [**koou21.github.io/PadFullDate**](https://koou21.github.io/PadFullDate/)
+
+Then search for **PadFullDate**, install, respring, and configure in **Settings → PadFullDate**.
+
+### Option 2 — Manual `.deb` Install
+
 1. Download the latest `.deb` from the [**Releases**](https://github.com/koou21/PadFullDate/releases) page.
 2. Transfer it to your iPad and install via **Filza**, **Zebra**, **Sileo**, or SSH:
    ```sh
-   dpkg -i com.koou21.padfulldate_1.0.0_iphoneos-arm.deb
+   dpkg -i com.koou21.padfulldate_1.0.1_iphoneos-arm.deb
    killall -9 SpringBoard
    ```
 3. Open **Settings → PadFullDate** to customize formatting and layout.
