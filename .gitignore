@@ -1,6 +1,8 @@
 .theos/
 packages/
 repo_site/
+__pycache__/
+*.pyc
 *.deb
 .DS_Store
 *.swp
