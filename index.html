@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PadFullDate — APT Repository</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0f1117;
+      --card: #181c26;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f5f9;
+      --muted: #9aa4b6;
+      --accent: #0a84ff;
+      --sileo: #2cb1bc;
+      --zebra: #3a3f4b;
+      --cydia: #9c6644;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 16px 56px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero img {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .statusbar-demo {
+      background: #090b10;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .demo-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .old-bar { opacity: 0.6; margin-bottom: 14px; }
+    .new-bar { border-color: rgba(10,132,255,0.45); }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-sileo { background: var(--sileo); }
+    .btn-zebra { background: var(--zebra); border: 1px solid rgba(255,255,255,0.14); }
+    .btn-cydia { background: var(--cydia); }
+    .repo-url {
+      display: block;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #8cc8ff;
+      word-break: break-all;
+      margin-top: 12px;
+      text-align: center;
+    }
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    a.link { color: #64b5ff; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <img src="CydiaIcon.png" alt="PadFullDate Icon">
+      <h1>PadFullDate Repo</h1>
+      <p class="subtitle">Modern iPad status bar with full localized date for iOS 7–12 (<code>armv7</code> + <code>arm64</code>)</p>
+    </div>
+
+    <div class="card">
+      <div class="demo-label">Add Repository</div>
+      <div class="buttons">
+        <a class="btn btn-sileo" href="sileo://source/https://koou21.github.io/PadFullDate/">Add to Sileo</a>
+        <a class="btn btn-zebra" href="zbra://sources/add/https://koou21.github.io/PadFullDate/">Add to Zebra</a>
+        <a class="btn btn-cydia" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://koou21.github.io/PadFullDate/">Add to Cydia</a>
+      </div>
+      <code class="repo-url">https://koou21.github.io/PadFullDate/</code>
+    </div>
+
+    <div class="card">
+      <div class="demo-label">Before (Stock iOS 12 iPad)</div>
+      <div class="statusbar-demo old-bar">
+        <span>00:33 &nbsp; Sex 18 de dez</span>
+        <span>100%</span>
+      </div>
+      <div class="demo-label">After (PadFullDate)</div>
+      <div class="statusbar-demo new-bar">
+        <span>00:33 &nbsp; Sexta-feira 18 de dezembro</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo-label">Highlights</div>
+      <ul>
+        <li>Universal 32-bit (<code>armv7</code>) + 64-bit (<code>arm64</code>) build for iOS 7.0 – 12.5.7</li>
+        <li>Automatic multi-language ICU/CLDR formatting (PT, EN, ES, FR, DE, IT, RU, JA, ZH, KO, AR, HE, and more)</li>
+        <li>Modern iPad status bar layout backported to iOS 7–11 (time + full date on left, Wi-Fi/signal + battery on right)</li>
+        <li>Full Settings panel with live preview banner, capitalization styles, punctuation toggle, and locale override</li>
+      </ul>
+    </div>
+
+    <footer>
+      Open source on <a class="link" href="https://github.com/koou21/PadFullDate">GitHub (koou21/PadFullDate)</a>
+    </footer>
+  </div>
+</body>
+</html>

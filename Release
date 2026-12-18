@@ -1,0 +1,19 @@
+Origin: PadFullDate Repo
+Label: PadFullDate
+Suite: stable
+Version: 1.0
+Codename: ios
+Date: Fri, 18 Dec 2026 05:08:08 +0000
+Architectures: iphoneos-arm
+Components: main
+Description: Official APT repository for PadFullDate (modern iPad full-date status bar for iOS 7-12).
+MD5Sum:
+ 2f820ccec823d07e0474432424d01336       1034 Packages
+ 619d98d1c23837ed573c067a1de64a83        607 Packages.gz
+ daea2da3482a108f3ed6c9df54de7282        669 Packages.bz2
+ 8783e987626d0d96d48b1fafbdadcf56        672 Packages.xz
+SHA256:
+ 5563061a130d58f1df880ac1bad41634cdc92a500e36c56174483091d3d3e469       1034 Packages
+ aa8fd8f47c2676a20c900db0b1e5e0522d95be9009e97e68af9cc85465b6e309        607 Packages.gz
+ 15a9d9017d89c534a93b8bc3b4f88a0b243d42bd5e97642bf45c57dd7767937a        669 Packages.bz2
+ cf296c228eff4cd01166119d956a47532c2d1153d2d9b54d4141414538979e89        672 Packages.xz

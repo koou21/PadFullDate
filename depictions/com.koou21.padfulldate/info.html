@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PadFullDate</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, Helvetica Neue, Helvetica, Arial, sans-serif;
+      background: #f2f2f7;
+      color: #1c1c1e;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #000000; color: #f2f2f7; }
+      .panel { background: #1c1c1e; border-color: #2c2c2e; }
+      .muted { color: #98989d; }
+      .bar { background: #0b0c10; border-color: #2c2c2e; }
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #d1d1d6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .muted { color: #6e6e73; font-size: 13px; }
+    .bar {
+      background: #1c1c1e;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin-bottom: 5px; }
+    a { color: #007aff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>PadFullDate</h2>
+    <p>Gives jailbroken iPads on <strong>iOS 7–12</strong> a modern status bar displaying the <strong>full localized weekday and month name</strong> in every language.</p>
+    <div class="muted">Example (Portuguese):</div>
+    <div class="bar">
+      <span>00:33 &nbsp; Sexta-feira 18 de dezembro</span>
+      <span>100%</span>
+    </div>
+    <div class="muted">Example (English):</div>
+    <div class="bar">
+      <span>00:33 &nbsp; Friday December 18</span>
+      <span>100%</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Features</h2>
+    <ul>
+      <li>Works across all system languages with proper word order, prepositions, declensions, CJK spacing, and RTL handling.</li>
+      <li><strong>iOS 12:</strong> Upgrades the native iPad status bar date from abbreviated to full.</li>
+      <li><strong>iOS 7–11:</strong> Moves Time + Full Date to the top-left, Wi-Fi/Cellular/Airplane to the top-right, and hides "iPad" / carrier text (or keep classic layout).</li>
+      <li><strong>Settings → PadFullDate:</strong> Live preview banner, capitalization styles, comma cleanup toggle, year toggle, and locale override.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Compatibility</h2>
+    <p>iOS 7.0 – 12.5.7 &bull; Universal <code>armv7</code> + <code>arm64</code> &bull; Requires MobileSubstrate/Substitute and PreferenceLoader.</p>
+    <p><a href="https://github.com/koou21/PadFullDate">View Source Code on GitHub</a></p>
+  </div>
+</body>
+</html>
