@@ -79,7 +79,7 @@ Then search for **PadFullDate**, install, respring, and configure in **Settings 
 1. Download the latest `.deb` from the [**Releases**](https://github.com/koou21/PadFullDate/releases) page.
 2. Transfer it to your iPad and install via **Filza**, **Zebra**, **Sileo**, or SSH:
    ```sh
-   dpkg -i com.koou21.padfulldate_1.0.1_iphoneos-arm.deb
+   dpkg -i com.koou21.padfulldate_1.0.3_iphoneos-arm.deb
    killall -9 SpringBoard
    ```
 3. Open **Settings → PadFullDate** to customize formatting and layout.

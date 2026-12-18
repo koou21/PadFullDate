@@ -53,6 +53,18 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
+          "title": "Version 1.0.3",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Added direct `SBStatusBarStateAggregator` hooking on iOS 12 (verified on iOS 12.5.8 / Amethyst libhooker) so full dates work reliably across SpringBoard and all apps.\n- Enabled Time & Date Separator (`·`, `—`, `|`) on iOS 12 in addition to iOS 7–11.\n- Fixed Settings live status bar preview layout clipping on iPad Split View.\n- Automatically hides iOS 7–11-only layout toggles when running on iOS 12+ and improved instant live refresh from picker screens."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
           "title": "Version 1.0.1",
           "useBoldText": true
         },

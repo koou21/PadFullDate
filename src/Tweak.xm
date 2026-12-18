@@ -47,7 +47,7 @@ static void PFDSetObjectIvar(id obj, const char *ivarName, id value) {
 - (NSString *)stringFromDate:(NSDate *)date {
     PFDPreferences *prefs = [PFDPreferences sharedPreferences];
     if ([prefs isActiveForCurrentDevice]) {
-        NSString *full = [[PFDDateFormatter sharedFormatter] formattedDateForDate:date preferences:prefs];
+        NSString *full = [[PFDDateFormatter sharedFormatter] formattedModernDateForDate:date preferences:prefs];
         if (full.length > 0) {
             static dispatch_once_t logOnce;
             dispatch_once(&logOnce, ^{
@@ -131,7 +131,7 @@ static void PFDApplyFullDateToModernData(_UIStatusBarData *data) {
 
     _UIStatusBarDataStringEntry *dateEntry = data.dateEntry;
     if (dateEntry && dateEntry.isEnabled) {
-        NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedDateForDate:[NSDate date] preferences:prefs];
+        NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedModernDateForDate:[NSDate date] preferences:prefs];
         if (fullDate.length > 0 && ![dateEntry.stringValue isEqualToString:fullDate]) {
             Class entryCls = %c(_UIStatusBarDataStringEntry);
             if ([entryCls respondsToSelector:@selector(entryWithStringValue:)]) {
@@ -346,7 +346,7 @@ static NSComparisonResult PFDCompareInts(int a, int b) {
     if (dateID && [displayItem.identifier isEqual:dateID]) {
         _UIStatusBarStringView *dateView = self.dateView;
         if (dateView && dateView.text.length > 0) {
-            NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedDateForDate:[NSDate date] preferences:prefs];
+            NSString *fullDate = [[PFDDateFormatter sharedFormatter] formattedModernDateForDate:[NSDate date] preferences:prefs];
             if (fullDate.length > 0 && ![dateView.text isEqualToString:fullDate]) {
                 dateView.text = fullDate;
             }

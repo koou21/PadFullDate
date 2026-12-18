@@ -277,6 +277,41 @@
     return processed;
 }
 
+- (NSString *)formattedModernDateForDate:(NSDate *)date preferences:(PFDPreferences *)prefs {
+    if (!prefs) {
+        prefs = [PFDPreferences sharedPreferences];
+    }
+    NSString *fullDate = [self formattedDateForDate:date preferences:prefs];
+    if (fullDate.length == 0) {
+        return @"";
+    }
+
+    NSString *prefix = nil;
+    switch (prefs.legacySeparatorStyle) {
+        case PFDLegacySeparatorMiddleDot:
+            prefix = @"\u00B7 ";
+            break;
+        case PFDLegacySeparatorEmDash:
+            prefix = @"\u2014 ";
+            break;
+        case PFDLegacySeparatorPipe:
+            prefix = @"| ";
+            break;
+        case PFDLegacySeparatorDoubleSpace:
+        case PFDLegacySeparatorSingleSpace:
+        default:
+            return fullDate;
+    }
+
+    NSLocale *locale = [self _resolvedLocaleForPreferences:prefs];
+    NSString *langCode = [locale objectForKey:NSLocaleLanguageCode] ?: @"";
+    BOOL isRTL = ([NSLocale characterDirectionForLanguage:langCode] == NSLocaleLanguageDirectionRightToLeft);
+    if (isRTL) {
+        return [NSString stringWithFormat:@"\u200F%@%@", prefix, fullDate];
+    }
+    return [NSString stringWithFormat:@"%@%@", prefix, fullDate];
+}
+
 - (NSString *)formattedLegacyTimeAndDateWithRawTime:(NSString *)rawTime
                                                date:(NSDate *)date
                                         preferences:(PFDPreferences *)prefs {

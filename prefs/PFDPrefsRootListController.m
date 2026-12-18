@@ -88,7 +88,27 @@
 
 - (NSArray *)specifiers {
     if (!_specifiers) {
-        _specifiers = [self loadSpecifiersFromPlistName:@"Root" target:self];
+        NSMutableArray *specs = [self loadSpecifiersFromPlistName:@"Root" target:self];
+
+        // On iOS 12+, the modern iPad status bar layout is already native and Wi-Fi iPads
+        // do not display the "iPad" carrier string, so hide the iOS 7-11-only layout section.
+        NSString *sysVer = [[UIDevice currentDevice] systemVersion];
+        if ([sysVer compare:@"12.0" options:NSNumericSearch] != NSOrderedAscending) {
+            NSSet *legacyIDs = [NSSet setWithArray:@[
+                @"LEGACY_LAYOUT_GROUP",
+                @"MODERN_IPAD_LAYOUT_CELL",
+                @"HIDE_CARRIER_TEXT_CELL"
+            ]];
+            NSMutableArray *filtered = [NSMutableArray arrayWithCapacity:specs.count];
+            for (PSSpecifier *spec in specs) {
+                if (![legacyIDs containsObject:spec.identifier]) {
+                    [filtered addObject:spec];
+                }
+            }
+            specs = filtered;
+        }
+
+        _specifiers = specs;
     }
     return _specifiers;
 }
@@ -124,6 +144,12 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    CFPreferencesAppSynchronize((__bridge CFStringRef)kPFDPrefsDomain);
+    CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                                         (__bridge CFStringRef)kPFDPrefsChangedNotification,
+                                         NULL,
+                                         NULL,
+                                         TRUE);
     [[PFDPreferences sharedPreferences] reload];
     [[PFDDateFormatter sharedFormatter] invalidateCache];
     [self _updatePreview];

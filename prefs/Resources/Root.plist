@@ -169,43 +169,6 @@
 				<string>he_IL</string>
 			</array>
 		</dict>
-
-		<dict>
-			<key>cell</key>
-			<string>PSGroupCell</string>
-			<key>label</key>
-			<string>LEGACY_LAYOUT</string>
-			<key>footerText</key>
-			<string>LEGACY_LAYOUT_FOOTER</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<true/>
-			<key>defaults</key>
-			<string>com.koou21.padfulldate</string>
-			<key>key</key>
-			<string>modernLegacyLayout</string>
-			<key>label</key>
-			<string>MODERN_IPAD_LAYOUT</string>
-			<key>PostNotification</key>
-			<string>com.koou21.padfulldate/prefsChanged</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<true/>
-			<key>defaults</key>
-			<string>com.koou21.padfulldate</string>
-			<key>key</key>
-			<string>hideCarrierText</string>
-			<key>label</key>
-			<string>HIDE_CARRIER_TEXT</string>
-			<key>PostNotification</key>
-			<string>com.koou21.padfulldate/prefsChanged</string>
-		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSLinkListCell</string>
@@ -237,6 +200,49 @@
 				<integer>3</integer>
 				<integer>4</integer>
 			</array>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>id</key>
+			<string>LEGACY_LAYOUT_GROUP</string>
+			<key>label</key>
+			<string>LEGACY_LAYOUT</string>
+			<key>footerText</key>
+			<string>LEGACY_LAYOUT_FOOTER</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>id</key>
+			<string>MODERN_IPAD_LAYOUT_CELL</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.koou21.padfulldate</string>
+			<key>key</key>
+			<string>modernLegacyLayout</string>
+			<key>label</key>
+			<string>MODERN_IPAD_LAYOUT</string>
+			<key>PostNotification</key>
+			<string>com.koou21.padfulldate/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>id</key>
+			<string>HIDE_CARRIER_TEXT_CELL</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.koou21.padfulldate</string>
+			<key>key</key>
+			<string>hideCarrierText</string>
+			<key>label</key>
+			<string>HIDE_CARRIER_TEXT</string>
+			<key>PostNotification</key>
+			<string>com.koou21.padfulldate/prefsChanged</string>
 		</dict>
 
 		<dict>

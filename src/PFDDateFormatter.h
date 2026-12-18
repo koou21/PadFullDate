@@ -9,6 +9,7 @@
 
 - (NSString *)formattedDateForDate:(NSDate *)date;
 - (NSString *)formattedDateForDate:(NSDate *)date preferences:(PFDPreferences *)prefs;
+- (NSString *)formattedModernDateForDate:(NSDate *)date preferences:(PFDPreferences *)prefs;
 
 - (NSString *)formattedLegacyTimeAndDateWithRawTime:(NSString *)rawTime
                                                date:(NSDate *)date
