@@ -76,7 +76,7 @@ For example, in Portuguese:
 
 ### Automated Build (GitHub Actions)
 
-Every push and version tag (`v*`) automatically builds a universal `armv7` + `arm64` `.deb` using Theos on Ubuntu (`ubuntu-latest`) with `iPhoneOS12.4.sdk`, verifies the Mach-O architecture slices with `lipo`, and uploads the `.deb` artifact (and attaches it to GitHub Releases on `v*` tags).
+Every push and version tag (`v*`) automatically builds a universal `armv7` + `arm64` `.deb` using Theos on Ubuntu (`ubuntu-24.04`) with `iPhoneOS12.4.sdk`, verifies the Mach-O architecture slices with `lipo`, and uploads the `.deb` artifact (and attaches it to GitHub Releases on `v*` tags).
 
 ### Local Build with Theos
 
